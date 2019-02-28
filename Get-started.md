@@ -1,0 +1,10 @@
+This document guides you to show video ads using Lemma video Ads SDK. Integrating the Lemma video Ads SDK into an app is the first step toward displaying video ads and earning revenue. Once you've integrated the SDK, you can proceed to code level integration.
+
+## Prerequisites
+
+* Use Android Studio version 3.2.0 or higher.
+* Target Android API level 19 or higher
+* Lemma ad unit URL (Contact lemma support team to get this)
+
+## Integrating SDK
+Download SDK archive from [LINK](http://lemmadigital.com/)
