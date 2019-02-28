@@ -18,3 +18,4 @@ if (ContextCompat.checkSelfPermission(this, listPermissionsNeeded[0]) == Package
         }
 ```
 
+### [Proceed to Ad integration started](./Get-started)
