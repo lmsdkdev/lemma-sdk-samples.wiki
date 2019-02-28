@@ -1,8 +1,8 @@
-This guide shows you how to implement Lemma video ads into an Android app.
+To show video ad using Lemma SDK use following steps.
 
 ## Initialization 
 
-Lemma SDK needs to have SD cards write permission, for better user experience the SDK pre-download video ads and play them from local storage. 
+Lemma SDK needs to have SD cards write permission, for a better user experience the SDK pre-download video ads and play them from local storage. 
 
 ```java
  
