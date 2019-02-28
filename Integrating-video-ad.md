@@ -38,10 +38,10 @@ private void loadAd() {
 ```
 
 In the above sample code, 
-* Context : It can be an activity or fragment
-* AdManagerCallback : Class object which implements `AdManagerCallback` interface
-* LEMMA_AD_UNIT_URL : Valid Ad unit URL as string share by Lemma
-* ViewGroup : It can be FrameLayout or other layouts as per applications user interface and in which regision you want to show the video ad. 
+* `Context` : It can be an activity or fragment
+* `AdManagerCallback` : Class object which implements `AdManagerCallback` interface
+* `LEMMA_AD_UNIT_URL` : Valid Ad unit URL as string share by Lemma
+* `ViewGroup` : It can be FrameLayout or other layouts as per applications user interface and in which regision you want to show the video ad. 
 
 ### Implement listener methods
 ```
@@ -89,6 +89,3 @@ When `mVAdManager.startAd();` called SDK will start playing ads on ViewGroup reg
 
 mVAdManager.destroyAd();
 ```
-
-
-
