@@ -1,4 +1,4 @@
-This guide shows you how to integrate Lemma video ads into an Android app.
+This guide shows you how to implement Lemma video ads into an Android app.
 
 ## Initialization 
 
