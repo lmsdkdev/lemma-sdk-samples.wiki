@@ -7,6 +7,15 @@ This document guides you to show video ads using Lemma video Ads SDK. Integratin
 * Lemma ad unit URL (Contact lemma support team to get this)
 
 ## Integrating SDK
+
+### Add permissions in your apps `AndroidManifest.xml` file.
+```
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+```
+
+### Get SDK
 Download SDK archive from [LINK](https://github.com/lmsdkdev/lemma-sdk-samples/raw/master/sampleapp/lemmavideosdk/lemmavideosdk.aar) & integrate this in your Android project.
 
 ### [Proceed to Ad integration](./Integrating-video-ad)
