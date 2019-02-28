@@ -43,7 +43,7 @@ In the above sample code,
 * `LEMMA_AD_UNIT_URL` : Valid Ad unit URL as string share by Lemma
 * `ViewGroup` : It can be FrameLayout or other layouts as per applications user interface and in which regision you want to show the video ad. 
 
-### Implement listener methods
+### Implement listener methods & start ad loading
 ```
     /**
      * This method is called when SDK gets error while fetching/playing video ads
