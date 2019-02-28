@@ -1,6 +1,6 @@
 To show video ad using Lemma SDK use following steps.
 
-## Initialization 
+### Initialization 
 
 Lemma SDK needs to have SD cards write permission, for a better user experience the SDK pre-download video ads and play them from local storage. 
 
@@ -37,3 +37,38 @@ private void loadAd() {
     }
 ```
 
+### Implement listener methods
+```
+    /**
+     * This method is called when SDK gets error while fetching/playing video ads
+     */
+    public abstract void onAdError(VAdManager adManager, final int errorType){
+      // Get error types
+    }
+
+ 
+    /**
+     * @method onAdEvent()
+     * @discussion This method is called for each event from AdEventType
+     */
+    public abstract void onAdEvent(final AD_EVENT event){
+      // event will be one of the value AdManagerCallback.AD_EVENT
+
+       // Check event for AD_LOADED & start plaing ad by calling startAd();
+       switch (event) {
+            case AD_LOADED:
+                mVAdManager.startAd();
+                break;
+            default:
+                break;
+        }
+    }
+
+    /**
+     * @method onAdEvent()
+     * @discussion This method is called to cofirm about firing impression trackers
+     */
+    public abstract boolean shouldFireImpressions(){
+     return true;
+    }
+```
