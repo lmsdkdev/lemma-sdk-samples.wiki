@@ -7,4 +7,4 @@ This document guides you to show video ads using Lemma video Ads SDK. Integratin
 * Lemma ad unit URL (Contact lemma support team to get this)
 
 ## Integrating SDK
-Download SDK archive from [LINK](http://lemmadigital.com/)
+Download SDK archive from [LINK](https://github.com/lmsdkdev/lemma-sdk-samples/raw/master/sampleapp/lemmavideosdk/lemmavideosdk.aar)
