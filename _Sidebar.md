@@ -1,4 +1,4 @@
 [Home](./Home)
-* [Introduction](./Get-started)
-* [Get Started](./Introduction)
+* [Introduction](./Introduction)
+* [Get Started](./Get-started)
 * [Integrating video ad](./Integrating-video-ad)
