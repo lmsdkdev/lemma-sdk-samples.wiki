@@ -78,9 +78,10 @@ In the above sample code,
      return true;
     }
 ```
+Refer [Sample app](https://github.com/lmsdkdev/lemma-sdk-samples) for these steps.
 
 ### Stopping ads
-When `mVAdManager.startAd();` called SDK will start playing ads on ViewGroup region provided by host application. To stop ad playing you can call <ViewGroup>.removeAllViews(); and call 'mVAdManager.destroyAd();' for cleanup.
+When `mVAdManager.startAd();` called SDK will start playing ads on ViewGroup region provided by host application. To stop ad playing you can call `<ViewGroup>.removeAllViews();` and call `mVAdManager.destroyAd();` for cleanup.
 
 *Sample code*
 ```
