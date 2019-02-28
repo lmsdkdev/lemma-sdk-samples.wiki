@@ -1,4 +1,4 @@
-To show video ad using Lemma SDK use following steps.
+To show video Ad using Lemma SDK use following steps.
 
 ### Initialization 
 
@@ -29,13 +29,19 @@ private void loadAd() {
         LemmaSDK.init(MainActivity.this);
 
         // Initialize Video ad manager
-        mVAdManager = new VAdManager(MainActivity.this,
-                MainActivity.this,
+        mVAdManager = new VAdManager(<Context>,
+                <AdManagerCallback>,
                 <LEMMA_AD_UNIT_URL>);
-        mVAdManager.init(mLinerAdContainer);
+        mVAdManager.init(<ViewGroup>);
 
     }
 ```
+
+In the above sample code, 
+* Context : It can be an activity or fragment
+* AdManagerCallback : Class object which implements `AdManagerCallback` interface
+* LEMMA_AD_UNIT_URL : Valid Ad unit URL as string share by Lemma
+* ViewGroup : It can be FrameLayout or other layouts as per applications user interface and in which regision you want to show the video ad. 
 
 ### Implement listener methods
 ```
@@ -72,3 +78,16 @@ private void loadAd() {
      return true;
     }
 ```
+
+### Stopping ads
+When `mVAdManager.startAd();` called SDK will start playing ads on ViewGroup region provided by host application. To stop ad playing you can call <ViewGroup>.removeAllViews(); and call 'mVAdManager.destroyAd();' for cleanup.
+
+*Sample code*
+```
+<ViewGroup>.removeAllViews();
+
+mVAdManager.destroyAd();
+```
+
+
+
