@@ -11,10 +11,29 @@ String listPermissionsNeeded[] = {Manifest.permission.WRITE_EXTERNAL_STORAGE, Ma
 if (ContextCompat.checkSelfPermission(this, listPermissionsNeeded[0]) == PackageManager.PERMISSION_GRANTED
                && ContextCompat.checkSelfPermission(this, listPermissionsNeeded[1]) == PackageManager.PERMISSION_GRANTED) {
 
-            LemmaSDK.init(<Context>);
+            loadAd();
 
         } else {
             ActivityCompat.requestPermissions(this, listPermissionsNeeded, REQUEST_ID_MULTIPLE_PERMISSIONS);
         }
+
+@Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        loadAd();
+    }
+
+private void loadAd() {
+
+        // Initialize SDK
+        LemmaSDK.init(MainActivity.this);
+
+        // Initialize Video ad manager
+        mVAdManager = new VAdManager(MainActivity.this,
+                MainActivity.this,
+                <LEMMA_AD_UNIT_URL>);
+        mVAdManager.init(mLinerAdContainer);
+
+    }
 ```
 
