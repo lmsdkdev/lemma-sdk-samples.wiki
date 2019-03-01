@@ -8,6 +8,26 @@ This document guides you to show video ads using Lemma video Ads SDK. Integratin
 
 ## Integrating SDK
 
+### Add dependencies in Apps gradle file
+
+```
+
+repositories {
+    mavenCentral()
+    maven {
+        url "https://jitpack.io"
+    }
+}
+
+dependencies {
+    implementation 'com.squareup.okhttp3:okhttp:3.11.0'
+    implementation 'com.squareup.tape2:tape:2.0.0-beta1'
+    implementation 'com.liulishuo.filedownloader:library:1.7.5'
+    implementation 'com.squareup.picasso:picasso:2.71828'
+    implementation 'com.google.code.gson:gson:2.8.5'
+}
+``` 
+
 ### Add permissions in your apps `AndroidManifest.xml` file.
 ```
     <uses-permission android:name="android.permission.INTERNET" />
