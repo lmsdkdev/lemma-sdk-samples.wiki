@@ -26,7 +26,7 @@ if (ContextCompat.checkSelfPermission(this, listPermissionsNeeded[0]) == Package
 private void loadAd() {
 
         // Initialize SDK
-        LemmaSDK.init(MainActivity.this);
+        LemmaSDK.init(<Context>);
 
         // Initialize Video ad manager
         mVAdManager = new VAdManager(<Context>,
