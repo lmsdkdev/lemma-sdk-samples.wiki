@@ -1,4 +1,4 @@
-To show video Ad using Lemma SDK use following steps.
+To show video Ad using Lemma SDK use the following steps.
 
 ### Initialization 
 
@@ -40,7 +40,7 @@ In the above sample code,
 * `AdManagerCallback` : Class object which implements `AdManagerCallback` interface
 * `publisher_id_string` : Valid publisher id string shared by Lemma
 * `ad_unit_id_string` : Valid ad unit id id string shared by Lemma
-* `ViewGroup` : It can be FrameLayout or other layouts as per applications user interface and in which regision you want to show the video ad. 
+* `ViewGroup` : It can be FrameLayout or other layouts as per applications user interface and in which region you want to show the video ad. 
 
 ### Implement listener methods & start ad loading
 ```java
