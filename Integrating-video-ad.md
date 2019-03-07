@@ -43,7 +43,7 @@ In the above sample code,
 * `ViewGroup` : It can be FrameLayout or other layouts as per applications user interface and in which regision you want to show the video ad. 
 
 ### Implement listener methods & start ad loading
-```
+```java
      @Override
     public void onAdError(LMVideoAdManager lmVideoAdManager, Error error) {
         AppLog.e(TAG, "Failed with error "+error.getLocalizedMessage());
