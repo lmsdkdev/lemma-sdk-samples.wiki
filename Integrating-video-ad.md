@@ -87,6 +87,7 @@ When `mVAdManager.startAd();` called SDK will start playing ads on ViewGroup reg
 *Sample code*
 ```
 <ViewGroup>.removeAllViews();
-
 mVAdManager.destroyAd();
+mVAdManager = null;
+
 ```
