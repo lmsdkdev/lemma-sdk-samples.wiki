@@ -11,7 +11,7 @@ String listPermissionsNeeded[] = {Manifest.permission.WRITE_EXTERNAL_STORAGE, Ma
 if (ContextCompat.checkSelfPermission(this, listPermissionsNeeded[0]) == PackageManager.PERMISSION_GRANTED
                && ContextCompat.checkSelfPermission(this, listPermissionsNeeded[1]) == PackageManager.PERMISSION_GRANTED) {
 
-            loadAd();
+             loadAd();
 
         } else {
             ActivityCompat.requestPermissions(this, listPermissionsNeeded, REQUEST_ID_MULTIPLE_PERMISSIONS);
@@ -29,29 +29,30 @@ private void loadAd() {
         LemmaSDK.init(<Context>);
 
         // Initialize Video ad manager
-        mVAdManager = new VAdManager(<Context>,
-                <AdManagerCallback>,
-                <LEMMA_AD_UNIT_URL>);
-        mVAdManager.init(<ViewGroup>);
-
+        LMAdRequest adRequest = new LMAdRequest(<publisher_id_string>, <ad_unit_id_string>);
+        mVAdManager = new LMVideoAdManager(<Context>, <AdManagerCallback>, adRequest);
+        mVAdManager.init(<ViewGroup>)
     }
 ```
 
 In the above sample code, 
 * `Context` : It can be an activity or fragment
 * `AdManagerCallback` : Class object which implements `AdManagerCallback` interface
-* `LEMMA_AD_UNIT_URL` : Valid Ad unit URL as string share by Lemma
+* `publisher_id_string` : Valid publisher id string shared by Lemma
+* `ad_unit_id_string` : Valid ad unit id id string shared by Lemma
 * `ViewGroup` : It can be FrameLayout or other layouts as per applications user interface and in which regision you want to show the video ad. 
 
 ### Implement listener methods & start ad loading
 ```
-    /**
-     * This method is called when SDK gets error while fetching/playing video ads
-     */
-    public abstract void onAdError(VAdManager adManager, final int errorType){
-      // Get error types
+     @Override
+    public void onAdError(LMVideoAdManager lmVideoAdManager, Error error) {
+        AppLog.e(TAG, "Failed with error "+error.getLocalizedMessage());
     }
 
+    @Override
+    public void onAdLoopComplete(LMVideoAdManager lmVideoAdManager) {
+        AppLog.e(TAG, "Ad loop completed");
+    }
  
     /**
      * @method onAdEvent()
