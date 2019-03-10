@@ -90,9 +90,18 @@ This method is called when Ad manager fails to play or process the ad.
 ```
 This callback is for getting all ad related events, below are supported event
 
-| First Header  | Second Header |
+| Event  | Description |
 | ------------- | ------------- |
-| AD_LOADED  | Content Cell  |
+| AD_LOADED  | Ad has Loaded and ready to be played|
+| AD_STARTED  | Ad has started playing  |
+| AD_PAUSED  | when `mVAdManager.pause()` is called, this event is fired when current playing ad is completed  |
+| AD_RESUMED  | when `mVAdManager.resume()` is called, this event is fired immediately  |
+| AD_FIRST_QUARTILE  | Ad has completed quartile of its content |
+| AD_MID_POINT  | Ad has completed half of its content |
+| AD_THIRD_QUARTILE  | Ad has completed 3/4 of its content |
+| AD_COMPLETED  | Ad has completed its content |
+| AD_LOOP_COMPLETED  | Ad has completed whole ad loop |
+
 
 Refer [Sample app](https://github.com/lmsdkdev/lemma-sdk-samples) for these steps.
 
