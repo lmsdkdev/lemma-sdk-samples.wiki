@@ -1,4 +1,4 @@
-Refer [Sample application Activity](https://github.com/lmsdkdev/lemma-sdk-samples/tree/master/sampleapp/app/src/main/java/app/test/lm/lemmatestapp) for reference code.
+Please Refer to [Sample application Activity](https://github.com/lmsdkdev/lemma-sdk-samples/tree/master/sampleapp/app/src/main/java/app/test/lm/lemmatestapp) for reference code.
 
 ### Initialization of LemmaSDK library
 LemmaSDK needs to have SD cards write permission for a better user experience; LemmaSDK pre-downloads the ads and plays them from local storage.
