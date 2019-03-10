@@ -56,7 +56,8 @@ if (ContextCompat.checkSelfPermission(this, listPermissionsNeeded[0]) == Package
 
 In the above sample code, 
 * `Context` : It can be an activity or fragment
-* `AdManagerCallback` : Class object which implements `AdManagerCallback` interface
+* 'adRequest' : Valid LMAdRequest object having publisher id and ad unit id.  
+* `AdManagerCallback` : Class object which implements `AdManagerCallback` abstract class methods
 * `publisher_id_string` : Valid publisher id string shared by Lemma
 * `ad_unit_id_string` : Valid ad unit id id string shared by Lemma
 * `ViewGroup` : It can be FrameLayout or other layouts as per applications user interface and in which region you want to show the video ad. 
@@ -108,6 +109,12 @@ This callback is for getting all ad related events, below are supported event
 ```java
    AppLog.i(TAG, "" + mVAdManager.getCurrentAdLoopStat());
 ```
+API deatils
+| Event  | Description |
+| ------------- | ------------- |
+| mVAdManager.getCurrentAdLoopStat().getCurrentAdIndex()  | Returns index of current ad in ad loop |
+| mVAdManager.getCurrentAdLoopStat().getCurrentAdLoopLength()| Returns length of current ad loop |
+
 
 ### Pause/Resume ads
 If there is a need of pausing running ad loop, same can be done using `pause` API of `LMVideoAdManager`
