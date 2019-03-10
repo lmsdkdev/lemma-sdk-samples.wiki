@@ -98,10 +98,10 @@ This callback is for getting all ad related events, below are supported event
 | AD_STARTED  | Ad has started playing  |
 | AD_PAUSED  | when `mVAdManager.pause()` is called, this event is fired when current playing ad is completed  |
 | AD_RESUMED  | when `mVAdManager.resume()` is called, this event is fired immediately  |
-| AD_FIRST_QUARTILE  | Ad has completed quartile of its content |
-| AD_MID_POINT  | Ad has completed half of its content |
-| AD_THIRD_QUARTILE  | Ad has completed 3/4 of its content |
-| AD_COMPLETED  | Ad has completed its content |
+| AD_FIRST_QUARTILE  | Ad has completed 25% of its content |
+| AD_MID_POINT  | Ad has completed 50% of its content |
+| AD_THIRD_QUARTILE  | Ad has completed 75% of its content |
+| AD_COMPLETED  | Ad has completed 100% of its content |
 | AD_LOOP_COMPLETED  | Ad has completed whole ad loop |
 
 ### Get statistic of running ad loop
