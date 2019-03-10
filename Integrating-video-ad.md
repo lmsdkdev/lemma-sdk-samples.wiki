@@ -116,6 +116,7 @@ This callback is for getting all ad related events, below are supported event
    AppLog.i(TAG, "" + mVAdManager.getCurrentAdLoopStat());
 ```
 API deatils
+
 | Event  | Description |
 | ------------- | ------------- |
 | mVAdManager.getCurrentAdLoopStat().getCurrentAdIndex()  | Returns index of current ad in ad loop |
@@ -138,7 +139,7 @@ If there is a need of resuming, pasued ad loop, same can be done using `resume` 
 ```
 
 ### Stopping ads
-When `mVAdManager.startAd();` called SDK will start playing ads on ViewGroup region provided by host application. To stop ad playing you can call `<ViewGroup>.removeAllViews();` and call `mVAdManager.destroy();` for cleanup.
+When `mVAdManager.startAd();` called, SDK will start playing ads on ViewGroup region provided by host application. To stop ad playing you can call `<ViewGroup>.removeAllViews();` and call `mVAdManager.destroy();` for cleanup.
 
 *Sample code*
 ```java
