@@ -1,1 +1,1 @@
-2019 Lemma Technologies
+© 2019 Lemma Technologies
