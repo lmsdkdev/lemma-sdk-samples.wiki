@@ -1,3 +1,3 @@
 [Home](./Home)
-*[Getting Started](./Getting-Started)
-*[Using LemmaSDK API](./Using-LemmaSDK-API)
+* [Getting Started](./Getting-Started)
+* [Using LemmaSDK API](./Using-LemmaSDK-API)
