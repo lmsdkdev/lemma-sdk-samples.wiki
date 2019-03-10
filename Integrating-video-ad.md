@@ -61,8 +61,10 @@ In the above sample code,
 * `ad_unit_id_string` : Valid ad unit id id string shared by Lemma
 * `ViewGroup` : It can be FrameLayout or other layouts as per applications user interface and in which region you want to show the video ad. 
 
+Refer [Sample app](https://github.com/lmsdkdev/lemma-sdk-samples) for these steps.
+
 ### `AdManagerCallback` listener methods
-### Error call back
+**Error call back**
 ```java
     public void onAdError(LMVideoAdManager adManager, Error error) {
                 // Log Error
@@ -70,7 +72,7 @@ In the above sample code,
 ```
 This method is called when Ad manager fails to play or process the ad.
 
-### Ad event call back
+**Ad event call back**
 ```java
 	@Override
             public void onAdEvent(AD_EVENT event) {
@@ -102,8 +104,6 @@ This callback is for getting all ad related events, below are supported event
 | AD_COMPLETED  | Ad has completed its content |
 | AD_LOOP_COMPLETED  | Ad has completed whole ad loop |
 
-
-Refer [Sample app](https://github.com/lmsdkdev/lemma-sdk-samples) for these steps.
 
 ### Stopping ads
 When `mVAdManager.startAd();` called SDK will start playing ads on ViewGroup region provided by host application. To stop ad playing you can call `<ViewGroup>.removeAllViews();` and call `mVAdManager.destroy();` for cleanup.
