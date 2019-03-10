@@ -1,3 +1,3 @@
 [Home](./Home)
-* [Get Started](./Get-started)
-* [Integrating video ad](./Integrating-video-ad)
+* [Getting Started](./Getting-Started)
+* [Using LemmaSDK API](./Using-LemmaSDK-API)
