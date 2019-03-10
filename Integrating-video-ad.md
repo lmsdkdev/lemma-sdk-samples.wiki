@@ -72,16 +72,14 @@ This method is called when Ad manager fails to play or process the ad.
 
 ### Ad event call back
 ```java
-    @Override
-            public void onAdEvent(AD_EVENT event) {
-                switch (event) {
-                    case AD_LOADED:
-                        mVAdManager.startAd();
-                        break;
-                    default:
-                        break;
-                }
-            }
+	@Overvride
+        public void onAdEvent(AD_EVENT event) {
+        if (mVAdManager.getCurrentAdLoopStat().getCurrentAdIndex() == 2 &&
+                event == AD_COMPLETED){
+            mVAdManager.destroy();
+            mVAdManager = null;
+        }
+ 
 ```
 This callback is for getting all ad related events, below are supported event
 
@@ -92,12 +90,13 @@ This callback is for getting all ad related events, below are supported event
 Refer [Sample app](https://github.com/lmsdkdev/lemma-sdk-samples) for these steps.
 
 ### Stopping ads
-When `mVAdManager.startAd();` called SDK will start playing ads on ViewGroup region provided by host application. To stop ad playing you can call `<ViewGroup>.removeAllViews();` and call `mVAdManager.destroyAd();` for cleanup.
+When `mVAdManager.startAd();` called SDK will start playing ads on ViewGroup region provided by host application. To stop ad playing you can call `<ViewGroup>.removeAllViews();` and call `mVAdManager.destroy();` for cleanup.
 
 *Sample code*
 ```
-<ViewGroup>.removeAllViews();
-mVAdManager.destroyAd();
-mVAdManager = null;
-
+if (mVAdManager.getCurrentAdLoopStat().getCurrentAdIndex() == 2 &&
+//                        event == AD_COMPLETED){
+//                    mVAdManager.destroy();
+//                    mVAdManager = null;
+//                }
 ```
