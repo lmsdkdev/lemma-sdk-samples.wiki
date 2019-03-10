@@ -1,9 +1,7 @@
-To show video Ad using Lemma SDK use the following steps.
+Refer [Sample application Activity](https://github.com/lmsdkdev/lemma-sdk-samples/tree/master/sampleapp/app/src/main/java/app/test/lm/lemmatestapp) for reference code.
 
-### Initialization 
-
-Lemma SDK needs to have SD cards write permission, for a better user experience the SDK pre-download video ads and play them from local storage. 
-
+### Initialization of LemmaSDK library
+LemmaSDK needs to have SD cards write permission for a better user experience; LemmaSDK pre-downloads the ads and plays them from local storage.
 ```java
  
 protected void onCreate(Bundle savedInstanceState) {
@@ -60,22 +58,21 @@ private void loadAd() {
 
 In the above sample code, 
 * `Context` : It can be an activity or fragment
-* `adRequest` : Valid LMAdRequest object having publisher id and ad unit id.  
+* `adRequest` : Valid LMAdRequest object having publisher_id_string and ad_unit_id_string.  
 * `AdManagerCallback` : Class object which implements `AdManagerCallback` abstract class methods
 * `publisher_id_string` : Valid publisher id string shared by Lemma
 * `ad_unit_id_string` : Valid ad unit id id string shared by Lemma
 * `ViewGroup` : It can be FrameLayout or other layouts as per applications user interface and in which region you want to show the video ad. 
 
-Refer [Sample app](https://github.com/lmsdkdev/lemma-sdk-samples) for these steps.
 
-### `AdManagerCallback` listener methods
-**Error call back**
+### Interact with LemmaSDK using `AdManagerCallback` listener methods
+**Error call back** 
 ```java
 public void onAdError(LMVideoAdManager adManager, Error error) {
    // Log Error
 }
 ```
-This method is called when Ad manager fails to play or process the ad.
+Above callback is invoked by SDK when the Ad manager fails to play or process the ad.
 
 **Ad event call back**
 ```java
@@ -90,7 +87,7 @@ public void onAdEvent(AD_EVENT event) {
     }
 }
 ```
-This callback is for getting all ad related events, below are supported event
+The above callback is invoked by SDK on various Ad events. Below table has detailed lists of Ad events. the Application code can implement the behavior required for each Ad Event; Some of these events are optional to implement;
 
 | Event  | Description |
 | ------------- | ------------- |
@@ -104,35 +101,32 @@ This callback is for getting all ad related events, below are supported event
 | AD_COMPLETED  | Ad has completed 100% of its content |
 | AD_LOOP_COMPLETED  | Ad has completed whole ad loop |
 
-### Get statistic of running ad loop
-```java
-Log.i(TAG, "" + mVAdManager.getCurrentAdLoopStat());
-```
-API deatils
+### Get statistics of running ad loop
+Following API methods can be used to get stats on running Ad loop
 
-| Event  | Description |
+| Method| Description |
 | ------------- | ------------- |
 | mVAdManager.getCurrentAdLoopStat().getCurrentAdIndex()  | Returns index of current ad in ad loop |
 | mVAdManager.getCurrentAdLoopStat().getCurrentAdLoopLength()| Returns length of current ad loop |
 
+_Example_
+```java
+Log.i(TAG, "" + mVAdManager.getCurrentAdLoopStat());
+```
 
 ### Pause/Resume ads
-If there is a need of pausing running ad loop, same can be done using `pause` API of `LMVideoAdManager`
-
-*Sample code to pause*
+If there is a need of pausing running ad loop, same can be done using `pause()`
 ```java
 mVAdManager.pause();
 ```
 
-If there is a need of resuming, pasued ad loop, same can be done using `resume` API of `LMVideoAdManager`
-
-*Sample code to resume*
+Ad loop that is in paused state can be resumed using `resume()`
 ```java
 mVAdManager.resume();
 ```
 
-### Stopping ads
-When `mVAdManager.startAd();` called, SDK will start playing ads on ViewGroup region provided by host application. To stop ad playing you can call `<ViewGroup>.removeAllViews();` and call `mVAdManager.destroy();` for cleanup.
+### Stopping ads and Cleanup
+When `mVAdManager.startAd();` called, SDK will start playing ads on ViewGroup region provided by host application. To stop ads playing you can call `<ViewGroup>.removeAllViews();` and call `mVAdManager.destroy();` for cleanup.
 
 *Sample code*
 ```java
@@ -145,3 +139,6 @@ public void onAdEvent(AD_EVENT event) {
     }
 }
 ```
+
+### Technical Support
+For any technical support in integration please contact support@lemmatechnologies.com
