@@ -74,20 +74,20 @@ This method is called when Ad manager fails to play or process the ad.
 
 **Ad event call back**
 ```java
-	@Override
-            public void onAdEvent(AD_EVENT event) {
+    @Override
+    public void onAdEvent(AD_EVENT event) {
 
-                AppLog.i(TAG, event.name());
-                AppLog.i(TAG, "" + mVAdManager.getCurrentAdLoopStat());
+        AppLog.i(TAG, event.name());
+        AppLog.i(TAG, "" + mVAdManager.getCurrentAdLoopStat());
 
-                switch (event) {
-                    case AD_LOADED:
-                        mVAdManager.startAd();
-                        break;
-                    default:
-                        break;
-                }
-            }
+        switch (event) {
+            case AD_LOADED:
+                mVAdManager.startAd();
+                break;
+            default:
+                break;
+        }
+    }
 
 ```
 This callback is for getting all ad related events, below are supported event
@@ -104,6 +104,10 @@ This callback is for getting all ad related events, below are supported event
 | AD_COMPLETED  | Ad has completed its content |
 | AD_LOOP_COMPLETED  | Ad has completed whole ad loop |
 
+### Get statistic of running ad loop
+```java
+   AppLog.i(TAG, "" + mVAdManager.getCurrentAdLoopStat());
+```
 
 ### Pause/Resume ads
 If there is a need of pausing running ad loop, same can be done using `pause` API of `LMVideoAdManager`
