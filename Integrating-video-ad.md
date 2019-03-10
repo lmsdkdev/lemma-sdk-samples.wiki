@@ -6,18 +6,24 @@ Lemma SDK needs to have SD cards write permission, for a better user experience 
 
 ```java
  
-String listPermissionsNeeded[] = {Manifest.permission.WRITE_EXTERNAL_STORAGE, Manifest.permission.ACCESS_COARSE_LOCATION};
+    protected void onCreate(Bundle savedInstanceState) {
 
-if (ContextCompat.checkSelfPermission(this, listPermissionsNeeded[0]) == PackageManager.PERMISSION_GRANTED
-               && ContextCompat.checkSelfPermission(this, listPermissionsNeeded[1]) == PackageManager.PERMISSION_GRANTED) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        mLinerAdContainer = (FrameLayout) findViewById(R.id.ad_container);
+
+        String listPermissionsNeeded[] = {Manifest.permission.WRITE_EXTERNAL_STORAGE, Manifest.permission.ACCESS_COARSE_LOCATION};
+
+        if (ContextCompat.checkSelfPermission(this, listPermissionsNeeded[0]) == PackageManager.PERMISSION_GRANTED && ContextCompat.checkSelfPermission(this, listPermissionsNeeded[1]) == PackageManager.PERMISSION_GRANTED) {
 
              loadAd();
 
         } else {
             ActivityCompat.requestPermissions(this, listPermissionsNeeded, REQUEST_ID_MULTIPLE_PERMISSIONS);
         }
+   }
 
-@Override
+    @Override
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
         loadAd();
@@ -25,7 +31,7 @@ if (ContextCompat.checkSelfPermission(this, listPermissionsNeeded[0]) == Package
 
     private void loadAd() {
 
-         LemmaSDK.init(this);
+        LemmaSDK.init(this);
         LMAdRequest adRequest = new LMAdRequest(<publisher_id_string>, <ad_unit_id_string>);
 
         mVAdManager = new LMVideoAdManager(Context, adRequest, new AdManagerCallback() {
@@ -56,7 +62,7 @@ if (ContextCompat.checkSelfPermission(this, listPermissionsNeeded[0]) == Package
 
 In the above sample code, 
 * `Context` : It can be an activity or fragment
-* 'adRequest' : Valid LMAdRequest object having publisher id and ad unit id.  
+* `adRequest` : Valid LMAdRequest object having publisher id and ad unit id.  
 * `AdManagerCallback` : Class object which implements `AdManagerCallback` abstract class methods
 * `publisher_id_string` : Valid publisher id string shared by Lemma
 * `ad_unit_id_string` : Valid ad unit id id string shared by Lemma
