@@ -6,58 +6,56 @@ Lemma SDK needs to have SD cards write permission, for a better user experience 
 
 ```java
  
-    protected void onCreate(Bundle savedInstanceState) {
+protected void onCreate(Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
+    setContentView(R.layout.activity_main);
+    mLinerAdContainer = (FrameLayout) findViewById(R.id.ad_container);
 
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
-        mLinerAdContainer = (FrameLayout) findViewById(R.id.ad_container);
+    String listPermissionsNeeded[] = {Manifest.permission.WRITE_EXTERNAL_STORAGE, Manifest.permission.ACCESS_COARSE_LOCATION};
 
-        String listPermissionsNeeded[] = {Manifest.permission.WRITE_EXTERNAL_STORAGE, Manifest.permission.ACCESS_COARSE_LOCATION};
+    if (ContextCompat.checkSelfPermission(this, listPermissionsNeeded[0]) == PackageManager.PERMISSION_GRANTED && ContextCompat.checkSelfPermission(this, listPermissionsNeeded[1]) == PackageManager.PERMISSION_GRANTED) {
 
-        if (ContextCompat.checkSelfPermission(this, listPermissionsNeeded[0]) == PackageManager.PERMISSION_GRANTED && ContextCompat.checkSelfPermission(this, listPermissionsNeeded[1]) == PackageManager.PERMISSION_GRANTED) {
+         loadAd();
 
-             loadAd();
+    } else {
+        ActivityCompat.requestPermissions(this, listPermissionsNeeded, REQUEST_ID_MULTIPLE_PERMISSIONS);
+    }
+}
 
-        } else {
-            ActivityCompat.requestPermissions(this, listPermissionsNeeded, REQUEST_ID_MULTIPLE_PERMISSIONS);
+@Override
+public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+    super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+    loadAd();
+}
+
+private void loadAd() {
+    LemmaSDK.init(this);
+    LMAdRequest adRequest = new LMAdRequest(<publisher_id_string>, <ad_unit_id_string>);
+
+    mVAdManager = new LMVideoAdManager(Context, adRequest, new AdManagerCallback() {
+        @Override
+        public void onAdError(LMVideoAdManager adManager, Error error) {
+            // Log Error
         }
-   }
 
-    @Override
-    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
-        loadAd();
-    }
+        @Override
+        public void onAdEvent(AD_EVENT event) {
 
-    private void loadAd() {
+            AppLog.i(TAG, event.name());
+            AppLog.i(TAG, "" + mVAdManager.getCurrentAdLoopStat());
 
-        LemmaSDK.init(this);
-        LMAdRequest adRequest = new LMAdRequest(<publisher_id_string>, <ad_unit_id_string>);
-
-        mVAdManager = new LMVideoAdManager(Context, adRequest, new AdManagerCallback() {
-            @Override
-            public void onAdError(LMVideoAdManager adManager, Error error) {
-                // Log Error
+            switch (event) {
+                case AD_LOADED:
+                    mVAdManager.startAd();
+                    break;
+                default:
+                    break;
             }
+        }
+    });
+    mVAdManager.init(mLinerAdContainer);
 
-            @Override
-            public void onAdEvent(AD_EVENT event) {
-
-                AppLog.i(TAG, event.name());
-                AppLog.i(TAG, "" + mVAdManager.getCurrentAdLoopStat());
-
-                switch (event) {
-                    case AD_LOADED:
-                        mVAdManager.startAd();
-                        break;
-                    default:
-                        break;
-                }
-            }
-        });
-        mVAdManager.init(mLinerAdContainer);
-
-    }
+}
 ```
 
 In the above sample code, 
@@ -73,29 +71,24 @@ Refer [Sample app](https://github.com/lmsdkdev/lemma-sdk-samples) for these step
 ### `AdManagerCallback` listener methods
 **Error call back**
 ```java
-    public void onAdError(LMVideoAdManager adManager, Error error) {
-                // Log Error
-            }
+public void onAdError(LMVideoAdManager adManager, Error error) {
+   // Log Error
+}
 ```
 This method is called when Ad manager fails to play or process the ad.
 
 **Ad event call back**
 ```java
-    @Override
-    public void onAdEvent(AD_EVENT event) {
-
-        AppLog.i(TAG, event.name());
-        AppLog.i(TAG, "" + mVAdManager.getCurrentAdLoopStat());
-
-        switch (event) {
-            case AD_LOADED:
-                mVAdManager.startAd();
-                break;
-            default:
-                break;
-        }
+@Override
+public void onAdEvent(AD_EVENT event) {
+    switch (event) {
+        case AD_LOADED:
+            mVAdManager.startAd();
+            break;
+        default:
+            break;
     }
-
+}
 ```
 This callback is for getting all ad related events, below are supported event
 
@@ -113,7 +106,7 @@ This callback is for getting all ad related events, below are supported event
 
 ### Get statistic of running ad loop
 ```java
-   AppLog.i(TAG, "" + mVAdManager.getCurrentAdLoopStat());
+Log.i(TAG, "" + mVAdManager.getCurrentAdLoopStat());
 ```
 API deatils
 
@@ -128,14 +121,14 @@ If there is a need of pausing running ad loop, same can be done using `pause` AP
 
 *Sample code to pause*
 ```java
-    mVAdManager.pause();
+mVAdManager.pause();
 ```
 
 If there is a need of resuming, pasued ad loop, same can be done using `resume` API of `LMVideoAdManager`
 
 *Sample code to resume*
 ```java
-    mVAdManager.resume();
+mVAdManager.resume();
 ```
 
 ### Stopping ads
@@ -143,12 +136,12 @@ When `mVAdManager.startAd();` called, SDK will start playing ads on ViewGroup re
 
 *Sample code*
 ```java
-    @Overvride
-    public void onAdEvent(AD_EVENT event) {
-        if (mVAdManager.getCurrentAdLoopStat().getCurrentAdIndex() == 2 &&
-                event == AD_COMPLETED){
-            mVAdManager.destroy();
-            mVAdManager = null;
-        }
+@Overvride
+public void onAdEvent(AD_EVENT event) {
+    if (mVAdManager.getCurrentAdLoopStat().getCurrentAdIndex() == 2 &&
+            event == AD_COMPLETED){
+        mVAdManager.destroy();
+        mVAdManager = null;
     }
+}
 ```
