@@ -105,11 +105,26 @@ This callback is for getting all ad related events, below are supported event
 | AD_LOOP_COMPLETED  | Ad has completed whole ad loop |
 
 
+### Pause/Resume ads
+If there is a need of pausing running ad loop, same can be done using `pause` API of `LMVideoAdManager`
+
+*Sample code to pause*
+```java
+    mVAdManager.pause();
+```
+
+If there is a need of resuming, pasued ad loop, same can be done using `resume` API of `LMVideoAdManager`
+
+*Sample code to resume*
+```java
+    mVAdManager.resume();
+```
+
 ### Stopping ads
 When `mVAdManager.startAd();` called SDK will start playing ads on ViewGroup region provided by host application. To stop ad playing you can call `<ViewGroup>.removeAllViews();` and call `mVAdManager.destroy();` for cleanup.
 
 *Sample code*
-```
+```java
     @Overvride
     public void onAdEvent(AD_EVENT event) {
         if (mVAdManager.getCurrentAdLoopStat().getCurrentAdIndex() == 2 &&
