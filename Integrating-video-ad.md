@@ -72,14 +72,21 @@ This method is called when Ad manager fails to play or process the ad.
 
 ### Ad event call back
 ```java
-	@Overvride
-        public void onAdEvent(AD_EVENT event) {
-        if (mVAdManager.getCurrentAdLoopStat().getCurrentAdIndex() == 2 &&
-                event == AD_COMPLETED){
-            mVAdManager.destroy();
-            mVAdManager = null;
-        }
- 
+	@Override
+            public void onAdEvent(AD_EVENT event) {
+
+                AppLog.i(TAG, event.name());
+                AppLog.i(TAG, "" + mVAdManager.getCurrentAdLoopStat());
+
+                switch (event) {
+                    case AD_LOADED:
+                        mVAdManager.startAd();
+                        break;
+                    default:
+                        break;
+                }
+            }
+
 ```
 This callback is for getting all ad related events, below are supported event
 
@@ -94,9 +101,12 @@ When `mVAdManager.startAd();` called SDK will start playing ads on ViewGroup reg
 
 *Sample code*
 ```
-if (mVAdManager.getCurrentAdLoopStat().getCurrentAdIndex() == 2 &&
-//                        event == AD_COMPLETED){
-//                    mVAdManager.destroy();
-//                    mVAdManager = null;
-//                }
+    @Overvride
+    public void onAdEvent(AD_EVENT event) {
+        if (mVAdManager.getCurrentAdLoopStat().getCurrentAdIndex() == 2 &&
+                event == AD_COMPLETED){
+            mVAdManager.destroy();
+            mVAdManager = null;
+        }
+    }
 ```
