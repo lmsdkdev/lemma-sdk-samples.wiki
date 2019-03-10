@@ -1,1 +1,2 @@
-[Lemma Android SDK developer Guide](./Lemma-Android-SDK--Developer-Guide)
+[Getting Started](./Getting-Started)
+[Using LemmaSDK API](./Using-LemmaSDK-API)
