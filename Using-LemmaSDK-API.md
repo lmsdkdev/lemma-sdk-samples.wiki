@@ -108,7 +108,8 @@ Following API methods can be used to get stats on running Ad loop
 | ------------- | ------------- |
 | mVAdManager.getCurrentAdLoopStat().getCurrentAdIndex()  | Returns index of current ad in ad loop |
 | mVAdManager.getCurrentAdLoopStat().getCurrentAdLoopLength()| Returns length of current ad loop |
-
+|mVAdManager.getCurrentAdLoopStat().getCurrentAdCreativeName() | Returns the current playing Creative Name|
+|mVAdManager.getCurrentAdLoopStat().getCurrentAdDuration() | Returns the Current ad duration in second |
 _Example_
 ```java
 Log.i(TAG, "" + mVAdManager.getCurrentAdLoopStat());
