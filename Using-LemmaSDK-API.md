@@ -116,9 +116,22 @@ Log.i(TAG, "" + mVAdManager.getCurrentAdLoopStat());
 ```
 
 ### Pause/Resume ads
-If there is a need of pausing running ad loop, same can be done using `pause()`
+If you are playing lemma ads in between your video contents or your own ads. you can make use of these API to pause/resume lemma ads in between and schedule/play your content. ads can be paused/resumed multiple times using a single video manager instance. If you only want to show lemma ad one time in applications lifecycle. you can clean up lemma video manager using Video manager cleanup steps. 
+
+You can pause ad when an ad completed 
 ```java
-mVAdManager.pause();
+ if (mVAdManager.getCurrentAdLoopStat().getCurrentAdIndex() == 2 &&
+            event == AD_COMPLETED){
+        mVAdManager.pause();
+ }
+```
+> After ad is paused player view may be visible to end user with last video frame loaded in it. if you want to hide that you can do so by using 'mVAdManager.setPlayerVisibility(View.INVISIBLE);'. Also note that if you have made player invisible while pausing ad, you have to make is visible mVAdManager.setPlayerVisibility(View.VISIBLE); while resuming. SDK will not automatically make is visible on resume.
+
+or the whole ad loop is completed
+```java
+ if (event == AD_LOOP_COMPLETED){
+        mVAdManager.pause();
+ }
 ```
 
 Ad loop that is in paused state can be resumed using `resume()`
@@ -126,8 +139,9 @@ Ad loop that is in paused state can be resumed using `resume()`
 mVAdManager.resume();
 ```
 
-### Stopping ads and Cleanup
-When `mVAdManager.startAd();` called, SDK will start playing ads on ViewGroup region provided by host application. To stop ads playing you can call `<ViewGroup>.removeAllViews();` and call `mVAdManager.destroy();` for cleanup.
+### Video manager cleanup.
+When `mVAdManager.startAd();` called, SDK will start playing ads on ViewGroup region provided by host application. To stop ads playing call `mVAdManager.destroy();` for cleanup.
+After this you should not call any method on `mVAdManager`. If you want to show ads from SDK again you have to create new 'LMVideoAdManager' instance.
 
 *Sample code*
 ```java
