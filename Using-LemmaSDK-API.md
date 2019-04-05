@@ -116,7 +116,7 @@ Log.i(TAG, "" + mVAdManager.getCurrentAdLoopStat());
 ```
 
 ### Pause/Resume ads
-If you are playing lemma ads in between your video contents or your own ads. you can make use of these API to pause/resume lemma ads in between and schedule/play your content. ads can be paused/resumed multiple times using a single video manager instance. If you only want to show lemma ad one time in applications lifecycle. you can clean up lemma video manager using [Video manager cleanup steps](https://github.com/lemmatech/lemma-sdk-samples/wiki/Using-LemmaSDK-API#video-manager-cleanup). 
+If you are playing lemma ads in between your video contents or your own ads. you can make use of these API to pause/resume lemma ads in between and schedule/play your content. ads can be paused/resumed multiple times using a single video manager instance. If you only want to show lemma ad one time in applications lifecycle. you can clean up lemma video manager after its use, by using [Video manager cleanup steps](https://github.com/lemmatech/lemma-sdk-samples/wiki/Using-LemmaSDK-API#video-manager-cleanup). 
 
 You can pause ad when an ad completed 
 ```java
