@@ -93,8 +93,8 @@ The above callback is invoked by SDK on various Ad events. Below table has detai
 | ------------- | ------------- |
 | AD_LOADED  | Ad has Loaded and ready to be played|
 | AD_STARTED  | Ad has started playing  |
-| AD_PAUSED  | when `mVAdManager.pause()` is called, this event is fired when current playing ad is completed  |
-| AD_RESUMED  | when `mVAdManager.resume()` is called, this event is fired immediately  |
+| AD_PAUSED  | when `mVAdManager.pauseLoop()` is called, this event is fired when current playing ad is completed  |
+| AD_RESUMED  | when `mVAdManager.resumeLoop()` is called, this event is fired immediately  |
 | AD_FIRST_QUARTILE  | Ad has completed 25% of its content |
 | AD_MID_POINT  | Ad has completed 50% of its content |
 | AD_THIRD_QUARTILE  | Ad has completed 75% of its content |
@@ -115,14 +115,14 @@ _Example_
 Log.i(TAG, "" + mVAdManager.getCurrentAdLoopStat());
 ```
 
-### Pause/Resume ads
+### Pause/Resume ads loop
 If you are playing lemma ads in between your video contents or your own ads. you can make use of these API to pause/resume lemma ads in between and schedule/play your content. ads can be paused/resumed multiple times using a single video manager instance. If you only want to show lemma ad one time in applications lifecycle. you can clean up lemma video manager after its use, by using [Video manager cleanup steps](https://github.com/lemmatech/lemma-sdk-samples/wiki/Using-LemmaSDK-API#video-manager-cleanup). 
 
 You can pause ad when an ad completed 
 ```java
  if (mVAdManager.getCurrentAdLoopStat().getCurrentAdIndex() == 2 &&
             event == AD_COMPLETED){
-        mVAdManager.pause();
+        mVAdManager.pauseLoop();
  }
 ```
 > After ad is paused player view may be visible to end user with last video frame loaded in it. if you want to hide that you can do so by using 'mVAdManager.setPlayerVisibility(View.INVISIBLE);'. Also note that if you have made player invisible while pausing ad, you have to make is visible mVAdManager.setPlayerVisibility(View.VISIBLE); while resuming. SDK will not automatically make is visible on resume.
@@ -130,13 +130,13 @@ You can pause ad when an ad completed
 or the whole ad loop is completed
 ```java
  if (event == AD_LOOP_COMPLETED){
-        mVAdManager.pause();
+        mVAdManager.pauseLoop();
  }
 ```
 
 Ad loop that is in paused state can be resumed using `resume()`
 ```java
-mVAdManager.resume();
+mVAdManager.resumeLoop();
 ```
 
 ### Video manager cleanup.
