@@ -147,11 +147,8 @@ After this you should not call any method on `mVAdManager`. If you want to show 
 ```java
 @Overvride
 public void onAdEvent(AD_EVENT event) {
-    if (mVAdManager.getCurrentAdLoopStat().getCurrentAdIndex() == 2 &&
-            event == AD_COMPLETED){
         mVAdManager.destroy();
         mVAdManager = null;
-    }
 }
 ```
 
