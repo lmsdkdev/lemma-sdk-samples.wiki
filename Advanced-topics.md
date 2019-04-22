@@ -1,9 +1,10 @@
 ## Configure SDK to play previously downloaded ad loop 
-To enalble this feature create instance of `LMConfig` and set `playLastSavedLoop` to true and pass it.
+To enalble, this feature create an instance of `LMConfig` and set `playLastSavedLoop` to true and pass it to LMVideoAdManager constructor.
 ```
-LMConfig config = new LMConfig();
-config.setPlayLastSavedLoop(true);
+ LMConfig config = new LMConfig();
+ config.setPlayLastSavedLoop(true);
 ```
+> By default this will be in disabled state.
 
 ## Set placeholder video/vast 
 When SDK is loaded using init method it downloads all ads before notifying back about its readiness. If you want to play some placeholder video meanwhile you can pass such video/vast using below APIs. Please one of the below to pass placeholder ad if both set then placeholder vast have higher preference.
