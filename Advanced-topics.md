@@ -6,7 +6,7 @@ config.setPlayLastSavedLoop(true);
 ```
 
 ## Set placeholder video/vast 
-When SDK is loaded using init method it downloads all ads before notifying back about its readiness. If you want to play some placeholder video meanwhile you can pass such video/vast using below APIs.
+When SDK is loaded using init method it downloads all ads before notifying back about its readiness. If you want to play some placeholder video meanwhile you can pass such video/vast using below APIs. Please one of the below to pass placeholder ad if both set then placeholder vast have higher preference.
 ### Placeholder vast
 ```
  LMConfig config = new LMConfig();
