@@ -4,3 +4,35 @@ To enalble this feature create instance of `LMConfig` and set `playLastSavedLoop
 LMConfig config = new LMConfig();
 config.setPlayLastSavedLoop(true);
 ```
+
+## Set placeholder video/vast 
+When SDK is loaded using init method it downloads all ads before notifying back about its readiness. If you want to play some placeholder video meanwhile you can pass such video/vast using below APIs.
+### Placeholder vast
+```
+ LMConfig config = new LMConfig();
+           
+ String xml = <path_to_xml_file>
+ Vast vast = new VastBuilder().build(xml);
+ config.setPlaceHolderVast(vast);
+
+ mVAdManager = new LMVideoAdManager(<Context>, <LMAdRequest>,<AdManagerCallback>, config);
+ ...
+
+```
+where 
+* `path_to_xml_file` : local file path to xml e.g. /sdcard/AppName/vast.xml
+
+
+### Placeholder video
+```
+ LMConfig config = new LMConfig();
+ config.setPlaceHolderVideo(Uri.parse(<local_file_path>),<time_in_seconds>);
+
+ mVAdManager = new LMVideoAdManager(<Context>, <LMAdRequest>,<AdManagerCallback>, config);
+ ...
+
+```
+where 
+* `local_file_path` : local file path to xml e.g. /sdcard/AppName/video.mp4
+* `time_in_sconds` : duration for video file `local_file_path` in seconds
+
