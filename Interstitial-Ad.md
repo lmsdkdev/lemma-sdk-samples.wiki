@@ -53,8 +53,7 @@
 
     }
 
-
- //** Following are the Listeners
+  //** Following are the Listeners**
     class InterstitialListener implements LMInterstitial.LMInterstitialListener {
 
         @Override
