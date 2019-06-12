@@ -1,6 +1,6 @@
  
-   ** LMBannerView bannerView;**
-   ** private static final String TAG = "BannerActivity";**
+   **LMBannerView bannerView;**
+   **private static final String TAG = "BannerActivity";**
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
