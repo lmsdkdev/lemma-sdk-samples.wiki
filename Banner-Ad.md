@@ -10,7 +10,7 @@
         setContentView(R.layout.banner_activity);
 
 
-//Pass  Banner Publisher(pubid),Ad-unit Id(Aid),Height-Width,Ad-Server Url;  
+//**Pass  Banner Publisher(pubid),Ad-unit Id(Aid),Height-Width,Ad-Server Url;**  
   
 
 
