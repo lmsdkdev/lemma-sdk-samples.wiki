@@ -9,7 +9,7 @@
 
         setContentView(R.layout.banner_activity);
 
-// bannerView = new LMBannerView(this, <"pubid">,<"Aid">, new LMBannerView.LMAdSize(320,50),"http://demo1859652.mockable.io/ads");
+//bannerView = new LMBannerView(this, <"pubid">,<"Aid">, new LMBannerView.LMAdSize(320,50),"http://demo1859652.mockable.io/ads");
 
 
         bannerView = new LMBannerView(this, "1", "812", new LMBannerView.LMAdSize(320,50),"http://demo1859652.mockable.io/ads");
