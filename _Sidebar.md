@@ -2,5 +2,5 @@
 * [Getting Started](./Getting-Started)
 * [Using LemmaSDK API](./Using-LemmaSDK-API)
 * [Advanced Topics](./Advanced-topics)
-* [Banner Ad](./Banner Ads)
-* [Interstitial Ad](./Interstitial Ad) 
+* [Banner Ad](./Banner-Ad)
+* [Interstitial Ad](./Interstitial-Ad) 
