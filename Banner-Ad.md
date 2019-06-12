@@ -1,5 +1,6 @@
  
    **LMBannerView bannerView;**
+
    **private static final String TAG = "BannerActivity";**
 
     @Override
