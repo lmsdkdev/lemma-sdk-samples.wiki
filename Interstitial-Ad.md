@@ -1,4 +1,4 @@
-    private static final String TAG = "InterstitialActivity";
+   **private static final String TAG = "InterstitialActivity";**
 
      private LMInterstitial interstitial;
 
