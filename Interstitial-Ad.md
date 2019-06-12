@@ -1,6 +1,6 @@
-    ## private static final String TAG = "InterstitialActivity";
+    #  private static final String TAG = "InterstitialActivity";
 
-    ** private LMInterstitial interstitial;
+     **private LMInterstitial interstitial;**
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
