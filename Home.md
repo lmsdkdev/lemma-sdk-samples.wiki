@@ -4,6 +4,7 @@ Please follow this document to integrate LemmaSDK into your android application.
 * [Getting Started](./Getting-Started)
 * [Banner Ad](./Banner-Ad)
 * [Banner Interstitial Ad](./Interstitial-Ad)
+* [Video Interstitial Ad](./VideoInterstatialAd)
 <!--- * [Advanced Topics](./Advanced-topics)
 * [Using LemmaSDK API](./Using-LemmaSDK-API) -->
 
