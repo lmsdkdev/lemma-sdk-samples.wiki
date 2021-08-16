@@ -4,4 +4,4 @@
 * [Advanced Topics](./Advanced-topics)
 * [Banner Ad](./Banner-Ad)
 * [Banner Interstitial Ad](./Interstitial-Ad) 
-*[Video Interstitial Ad](./VideoInterstatialAd)
+* [Video Interstitial Ad](./VideoInterstatialAd)
