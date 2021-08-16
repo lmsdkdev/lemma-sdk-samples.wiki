@@ -40,5 +40,5 @@ Download SDK archive from [LemmSDK AAR](https://github.com/lmsdkdev/lemma-sdk-sa
 
 _Older releases can be found at release page: [Releases](https://github.com/lmsdkdev/lemma-sdk-samples/releases)_
 
-## Using LemmaSDK API
-Refer to [Using LemmaSDK API](./Using-LemmaSDK-API) for detailed steps to follow in your application code.
+<!---## Using LemmaSDK API
+Refer to [Using LemmaSDK API](./Using-LemmaSDK-API) for detailed steps to follow in your application code. -->
