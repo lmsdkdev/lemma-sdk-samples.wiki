@@ -1,4 +1,4 @@
-# Lemma SDK Developer Guide
+# Lemma Android Mobile SDK Developer Guide
 Please follow this document to integrate LemmaSDK into your android application.
 
 * [Getting Started](./Getting-Started)
