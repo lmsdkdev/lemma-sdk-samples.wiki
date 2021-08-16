@@ -4,8 +4,9 @@ Please follow this document to integrate LemmaSDK into your android application.
 * Android Studio Version 3.2.0 or higher.
 * Target Android API level 19 or higher
 * Lemma ad unit information:
-  - `publisher_id_string` : This is the lemma partner identifier using which the LemmaSDK can authenticate and get the ads.Test Publisher ID:169
-  - `ad_unit_id_string`: This will be used to identify the device where the partner is running this application;For Banner Ads Id:14988.Video ads:14687 To get this information please contact lemma sales/support team at support@lemmatechnologies.com_
+  - `publisher_id_string` : This is the lemma partner identifier using which the LemmaSDK can authenticate and get the ads.
+  - `ad_unit_id_string`: This will be used to identify the device where the partner is running this application;To get this information please contact lemma sales/support team at support@lemmatechnologies.com_
+For Test Ads Use Publisher ID:169 , Banner Ad-Unit id:14688 , Video Ad-Unit id:14687
 
 ## Dependencies
 #### Add dependencies in Apps gradle file
