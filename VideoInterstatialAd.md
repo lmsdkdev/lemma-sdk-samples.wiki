@@ -56,25 +56,25 @@
 
   **Following are the Listeners**
 
-    class InterstitialListener implements LMInterstitial.LMInterstitialListener {
+     class VideoInterstitialListener implements LMVideoInterstitial.LMVideoInterstitialListener {
 
         @Override
-        public void onAdReceived(LMInterstitial ad) {
+        public void onAdReceived(LMVideoInterstitial ad) {
             findViewById(R.id.show_ad).setEnabled(true);
         }
 
         @Override
-        public void onAdFailed(LMInterstitial ad, Error error) {
+        public void onAdFailed(LMVideoInterstitial ad, Error error) {
             Log.e(TAG, "Ad failed with error - " + error.toString());
         }
 
         @Override
-        public void onAdOpened(LMInterstitial ad) {
+        public void onAdOpened(LMVideoInterstitial ad) {
             Log.d(TAG, "Ad Opened");
         }
 
         @Override
-        public void onAdClosed(LMInterstitial ad) {
+        public void onAdClosed(LMVideoInterstitial ad) {
             Log.d(TAG, "Ad Closed");
             interstitial = null;
         }
