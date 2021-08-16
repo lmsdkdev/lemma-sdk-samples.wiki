@@ -3,4 +3,4 @@
 * [Using LemmaSDK API](./Using-LemmaSDK-API)
 * [Advanced Topics](./Advanced-topics)
 * [Banner Ad](./Banner-Ad)
-* [Interstitial Ad](./Interstitial-Ad) 
+* [Banne Interstitial Ad](./Interstitial-Ad) 
