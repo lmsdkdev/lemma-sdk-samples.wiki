@@ -1,11 +1,11 @@
    **private static final String TAG = "InterstitialActivity";**
 
-   **private LMInterstitial interstitial;**
+   **private LMVideoInterstitial interstitial;**
 
-    @Override
+      @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.interstitial_activity);
+        setContentView(R.layout.video_interstitial_activity);
 
         findViewById(R.id.load_ad).setOnClickListener(new View.OnClickListener() {
             @Override
@@ -22,7 +22,8 @@
                 if (null != interstitial) {
                     interstitial.show();
                 } else {
-                    Toast.makeText(InterstitialActivity.this, "Please load Ad before showing it", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(VideoInterstitialActivity.this, "Please load Ad before showing it", 
+                                    Toast.LENGTH_SHORT).show();
                 }
             }
         });
@@ -35,8 +36,8 @@
             interstitial = null;
         }
 
-        interstitial = new LMInterstitial(this, "169", "14688","http://ads.lemmatechnologies.com/lemma/servad");
-        interstitial.setListener(new InterstitialListener());
+        interstitial = new LMVideoInterstitial(this, "169", "14687", "http://ads.lemmatechnologies.com/lemma/servad");
+        interstitial.setListener(new VideoInterstitialListener());
     }
 
     private void loadAd() {
