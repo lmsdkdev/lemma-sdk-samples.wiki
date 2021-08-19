@@ -41,6 +41,7 @@
 
     private void loadAd() {
         initAd();
+         interstitial.ShowAdCloseButton=true; // default value is to if want to remove adclose button set Value false
         interstitial.loadAd();
     }
 
