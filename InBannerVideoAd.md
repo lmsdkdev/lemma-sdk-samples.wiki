@@ -1,4 +1,5 @@
-**private static final String TAG = "InVideoBannerActivity";**
+**private static final String TAG = "InVideoBannerActivity";**                                                
+
 **LMInBannerVideo inBannerVideo;**
 
     @Override
@@ -26,7 +27,8 @@
 
 **Following are the listeners**
 
-   class InBannerVideoListener implements LMInBannerVideo.InBannerVideoListener{
+  
+ class InBannerVideoListener implements LMInBannerVideo.InBannerVideoListener{
 
         @Override
         public void onAdReceived(LMInBannerVideo ad) {
