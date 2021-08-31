@@ -26,7 +26,8 @@
                                                                                                                  
    **Following are the listeners**
 
-   class InBannerVideoListener implements LMInBannerVideo.InBannerVideoListener {
+  
+ class InBannerVideoListener implements LMInBannerVideo.InBannerVideoListener {
 
         @Override
         public void onAdReceived(LMInBannerVideo ad) {
