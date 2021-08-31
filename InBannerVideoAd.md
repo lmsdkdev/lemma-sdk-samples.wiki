@@ -22,3 +22,32 @@ private static final String TAG = "InVideoBannerActivity";
             }
         });
     }
+
+
+
+   class InBannerVideoListener implements LMInBannerVideo.InBannerVideoListener{
+
+        @Override
+        public void onAdReceived(LMInBannerVideo ad) {
+            Log.e(TAG, "Ad Received Successfully :- ");
+        }
+
+        @Override
+        public void onAdFailed(LMInBannerVideo ad, Error error) {
+            Log.e(TAG, "Ad failed with error - " + error.toString());
+
+        }
+
+        @Override
+        public void onAdOpened(LMInBannerVideo ad) {
+            Log.d(TAG, "Ad Opened");
+
+        }
+
+        @Override
+        public void onAdClosed(LMInBannerVideo ad) {
+            Log.d(TAG, "Ad Closed");
+            inBannerVideo = null;
+
+        }
+    }
