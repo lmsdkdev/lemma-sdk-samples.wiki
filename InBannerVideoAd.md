@@ -1,5 +1,5 @@
-**private static final String TAG = "InVideoBannerActivity"**;
-**LMInBannerVideo inBannerVideo**;
+**private static final String TAG = "InVideoBannerActivity";**
+**LMInBannerVideo inBannerVideo;**
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -25,6 +25,7 @@
 
 
 **Following are the listeners**
+
    class InBannerVideoListener implements LMInBannerVideo.InBannerVideoListener{
 
         @Override
