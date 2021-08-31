@@ -28,7 +28,6 @@
 
   
       class InBannerVideoListener implements LMInBannerVideo.InBannerVideoListener {
-
         @Override
         public void onAdReceived(LMInBannerVideo ad) {
             Log.e(TAG, "Ad Received Successfully :- ");
