@@ -12,3 +12,7 @@ Please follow this document to integrate LemmaSDK into your android application.
 
 ### Technical Support
 For any technical support in integration please contact support@lemmatechnologies.com
+
+
+## Downloads
+Download SDK archive from [LemmSDK AAR](https://github.com/lmsdkdev/lemma-sdk-samples/blob/master/sampleapp/lemmamobilesdk/lemmamobilesdk.aar) & integrate this in your Android project.
