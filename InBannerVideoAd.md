@@ -47,27 +47,35 @@
   
       class InBannerVideoListener implements LMInBannerVideo.InBannerVideoListener {
 
-        @Override
+         @Override
         public void onAdReceived(LMInBannerVideo ad) {
-            Log.e(TAG, "Ad Received Successfully :- ");
+            AppLog.d(TAG, "Ad Received Successfully  ");
+            findViewById(R.id.showAd).setVisibility(View.VISIBLE);
         }
 
         @Override
         public void onAdFailed(LMInBannerVideo ad, Error error) {
-            Log.e(TAG, "Ad failed with error - " + error.toString());
+            AppLog.e(TAG, "Ad failed with error - " + error.toString());
 
         }
 
         @Override
         public void onAdOpened(LMInBannerVideo ad) {
-            Log.d(TAG, "Ad Opened");
+            AppLog.d(TAG, "Ad Opened");
 
         }
 
         @Override
         public void onAdClosed(LMInBannerVideo ad) {
-            Log.d(TAG, "Ad Closed");
+            AppLog.d(TAG, "Ad Closed");
+            inBannerVideo.destroy();
             inBannerVideo = null;
 
         }
+
+        @Override
+        public void onAdCompletion(LMInBannerVideo lmInBannerVideo) {
+            AppLog.d(TAG, "Ad Completed");
+        }
+    }
     }
