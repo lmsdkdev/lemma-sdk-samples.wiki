@@ -2,12 +2,19 @@
 
 **LMInBannerVideo inBannerVideo;**
 
-    @Override
+     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_in_banner_video);
 
-        inBannerVideo = new LMInBannerVideo(this,"169","14687",new LMInBannerVideo.LMAdSize(300,250),"http://ads.lemmatechnologies.com/lemma/servad");
+        final Button playBtn, showAdBtn;
+
+        playBtn = findViewById(R.id.start);
+        showAdBtn = findViewById(R.id.showAd);
+
+        showAdBtn.setVisibility(View.INVISIBLE);
+
+        inBannerVideo = new LMInBannerVideo(this, "671", "14782", new LMInBannerVideo.LMAdSize(320, 480), "http://ads.lemmatechnologies.com/lemma/servad");
         inBannerVideo.setListener(new InBannerVideoListener());
 
         FrameLayout mLinerAdContainer = findViewById(R.id.ad_linear_container);
@@ -15,11 +22,22 @@
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.MATCH_PARENT);
 
         mLinerAdContainer.addView(inBannerVideo, params);
-        Button playBtn = findViewById(R.id.start);
+
         playBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                findViewById(R.id.showAd).setVisibility(View.INVISIBLE);
                 inBannerVideo.loadAd();
+            }
+        });
+
+        showAdBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (inBannerVideo != null) {
+                    inBannerVideo.play();
+                    showAdBtn.setVisibility(View.INVISIBLE);
+                }
             }
         });
     }
