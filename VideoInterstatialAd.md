@@ -61,6 +61,7 @@
 
         @Override
         public void onAdReceived(LMVideoInterstitial ad) {
+             AppLog.d(TAG,"Ad Received Successfully"); 
             findViewById(R.id.show_ad).setEnabled(true);
         }
 
@@ -78,6 +79,11 @@
         public void onAdClosed(LMVideoInterstitial ad) {
             Log.d(TAG, "Ad Closed");
             interstitial = null;
+        }
+
+        @Override
+        public void onAdCompletion(LMVideoInterstitial lmVideoInterstitial) {
+            AppLog.d(TAG,"Ad Completed");
         }
 
     }
