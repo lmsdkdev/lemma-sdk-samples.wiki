@@ -36,7 +36,7 @@ dependencies {
 ```
 
 ## Downloads
-Download SDK archive from [LemmSDK AAR](https://github.com/lmsdkdev/lemma-sdk-samples/blob/master/sampleapp/lemmamobilesdkV5/lemmamobilesdkV5.aar) & integrate this in your Android project.
+Download SDK archive from [LemmSDK AAR](https://github.com/lmsdkdev/lemma-sdk-samples/blob/master/sampleapp/lemmamobilesdk/lemmamobilesdk.aar) & integrate this in your Android project.
 
 _Older releases can be found at release page: [Releases](https://github.com/lmsdkdev/lemma-sdk-samples/releases)_
 
