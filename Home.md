@@ -15,4 +15,4 @@ For any technical support in integration please contact support@lemmatechnologie
 
 
 ## Downloads
-Download SDK archive from [LemmSDK AAR](https://github.com/lmsdkdev/lemma-sdk-samples/blob/master/sampleapp/Lemma_Ads_SDK/Lemma_Ads_SDK.aar) & integrate this in your Android project.
+Download SDK archive from [Lemma Ads SDK AAR](https://github.com/lmsdkdev/lemma-sdk-samples/blob/master/sampleapp/Lemma_Ads_SDK/Lemma_Ads_SDK.aar) & integrate this in your Android project.
